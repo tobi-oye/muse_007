@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #060606;
+    color: #f3eee3;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  .grain-layer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.14), transparent 45%),
+      radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.08), transparent 40%),
+      radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.1), transparent 35%);
+    mix-blend-mode: soft-light;
+  }
+}
